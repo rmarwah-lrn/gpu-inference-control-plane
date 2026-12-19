@@ -51,6 +51,10 @@ flowchart TD
 
 The repository also includes rendered diagrams in [`diagrams/`](diagrams/), including the system, KV, and end-to-end views.
 
+## Founder summary
+
+This is a working inference gateway and control plane: it admits, places, queues, and observes tool-using agent requests across disaggregated vLLM prefill/decode workers. The measured baseline combines approximately 16.6 ms prefill TTFT with 38.4 ms decode TTFT—about 55 ms across the two phases—with the 48-request pressure evidence captured under [`evidence/final-run/final_load/`](evidence/final-run/final_load/). The repository includes the actual routing, KV-affinity, failure-policy, Prometheus, Grafana, and Kubernetes code rather than only an architecture diagram.
+
 ## Key design decisions
 
 ### Real engine, small model, measured hardware
